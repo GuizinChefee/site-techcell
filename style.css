@@ -1,0 +1,130 @@
+/* -------------------------
+   VARIÁVEIS E RESET Cria variáveis CSS para cores, bordas e largura máxima. Facilita para alterar tudo depois.
+   ------------------------- */
+:root{
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0066ff;
+  --accent-2: #00c851;
+  --radius: 12px;
+  --max-width: 1200px;
+}
+ /*Remove margens do body e define fonte, cor e fundo padrão.*/
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* Container central Limita o conteúdo e deixa centralizado com espaçamento lateral. */
+.container{
+  width:calc(100% - 40px);
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* Header / Nav */
+/*Fica fixo ao rolar, Tem efeito vidro borrado*/
+.site-header{
+  background:transparent;
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(6px);
+  padding:12px 0;
+}
+
+/*Todos os links ficam azuis.*/
+.header-inner{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO. Divide em texto (esquerda) e imagem (direita).
+Imagem com sombra e bordas arredondadas.*/
+.brand{
+  display:inline-block;
+  font-weight:700;
+  font-size:1.25rem;
+  color:var(--accent);
+  text-decoration:none;
+}
+
+.nav-toggle{
+  display:none;
+  background:transparent;
+  border:0;
+  font-size:1.4rem;
+  cursor:pointer;
+}
+
+/* Desktop nav */
+.main-nav ul{
+  display:flex;
+  gap:20px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+/* LINKS DO MENU – AGORA TODOS EM AZUL */
+.main-nav a{
+  color: var(--accent);  /* 🔵 azul */
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.main-nav a:hover{
+  background: rgba(0, 102, 255, 0.10); /* azul claro no hover */
+}
+/* HERO */
+.hero{
+  padding:48px 0;
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 480px;
+  gap:32px;
+  align-items:center;
+}
+.hero-copy h1{
+  margin:0 0 16px;
+  font-size:2.4rem;
+  line-height:1.05;
+}
+.lead{
+  color:var(--muted);
+  margin-bottom:18px;
+  font-size:1.05rem;
+}
+.hero-media img{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(16,24,40,0.08);
+}
+
+/* SECTIONS */
+.section{
+  padding:48px 0;
+}
+.section.light{ background:transparent }
+
+/* FEATURES */
+.features{
+  display:flex;
+  gap:20px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
